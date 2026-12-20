@@ -1,0 +1,59 @@
+PCnator - mouse, teclado, volume e desligar do PC pelo celular (Wi-Fi)
+======================================================================
+
+O QUE TEM NO ZIP
+- PCnator.exe e PCnator.apk NÃO estão aqui: o GitHub gera os dois (veja "GERAR").
+- server.py + index.html ........ o servidor do PC (código)
+- android-app/ ................... o app Android (código)
+- .github/workflows/build.yml .... receita que gera o .exe e o .apk
+- iniciar.bat .................... plano B: roda o servidor com Python
+- remover-inicializacao.bat ...... desfaz a inicialização automática
+
+GERAR O APK E O .EXE (sem instalar nada)
+1. No repositório do GitHub, apague os arquivos antigos e envie todo o conteúdo desta
+   pasta (a pasta .github precisa existir; se o upload não pegar, crie o arquivo
+   .github/workflows/build.yml pelo site, colando o conteúdo).
+2. Aba Actions > "Gerar APK e PCnator.exe" > Run workflow.
+3. Quando terminar (verde), na página da execução, seção Artifacts, baixe:
+   - PCnator-exe  (zip com PCnator.exe)
+   - PCnator-apk  (zip com PCnator.apk)
+
+PC (Windows 10)
+1. Coloque o PCnator.exe numa pasta fixa (ex.: C:\PCnator) e dê dois cliques.
+2. Na primeira vez ele mostra o IP e o PIN, e se registra para iniciar com o Windows.
+   Daí em diante ele inicia sozinho, sem janela, toda vez que o PC ligar.
+3. Se o Firewall perguntar, clique em "Permitir acesso" (rede privada).
+   Se o Windows SmartScreen/antivírus avisar, permita o arquivo.
+4. Se você MOVER o PCnator.exe de pasta, abra-o uma vez de novo para atualizar o caminho.
+5. Para parar: nos Ajustes do app, "Encerrar servidor no PC", ou Gerenciador de Tarefas > PCnator.
+   Para o PCnator parar de iniciar com o Windows: rode remover-inicializacao.bat.
+
+CELULAR
+1. Instale o PCnator.apk (permita "instalar apps desconhecidos").
+2. Primeira vez: o app procura o PC sozinho na rede; se não achar, peça o IP.
+   Depois digite o PIN uma vez. Fica salvo.
+3. Daí em diante é só abrir o app. Ele reconecta sozinho, e se o IP do PC mudar,
+   ele encontra o PC de novo.
+4. Botões físicos de volume do celular = volume do PC (com o app aberto e conectado).
+
+USO
+- Arraste = mover. Toque = clique. Dois dedos = rolar. Toque com dois dedos = botão direito.
+  Toque e arraste (segunda vez rápido) = segurar e arrastar.
+- Botão com ícone de roda = clique do meio (abrir link em nova aba, fechar aba, rolagem automática).
+- TECLADO: abre o teclado do celular; o que digitar vai direto para o PC. Aparecem Esc, Tab,
+  setas e Del. Toque de novo (ou feche o teclado) para voltar.
+- DESLIGAR PC: pede confirmação e desliga em 10 segundos; dá para cancelar nesse tempo.
+- Engrenagem: tema (Hell / Heaven / XP), velocidade, rolagem, trocar PIN/IP, encerrar servidor.
+
+ANÚNCIO 320x50
+- O app tem uma faixa reservada de 320x50 no rodapé (quadro tracejado). Some enquanto o
+  teclado está aberto. Para esconder: SHOW_AD_SLOT = false em MainActivity.java.
+- Para apps Android, o Google usa o AdMob (o banner padrão também é 320x50). O AdSense não
+  serve anúncios dentro de apps. Quando tiver a conta AdMob, o AdView entra no lugar do
+  quadro (ponto marcado no código com "no futuro: adicionar aqui o AdView").
+
+SEGURANÇA
+- O PIN fica em pin.txt, ao lado do PCnator.exe (apague para gerar outro).
+- 5 erros de PIN bloqueiam o aparelho por 1 minuto.
+- A conexão NÃO é criptografada: use só em Wi-Fi de confiança.
+- Quem tiver o PIN e estiver na sua rede pode controlar e desligar o PC.
